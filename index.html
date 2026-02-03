@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Philippine Criminal Law Review</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .main-content {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .topic-list {
+            list-style-type: none;
+        }
+        
+        .topic-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #ecf0f1;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .topic-list li:hover {
+            background-color: #d6eaf8;
+            transform: translateX(5px);
+        }
+        
+        .topic-list li.active {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .quiz-section {
+            display: none;
+        }
+        
+        .quiz-section.active {
+            display: block;
+        }
+        
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .option {
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .option:hover {
+            background-color: #e8f4fc;
+        }
+        
+        .option.selected {
+            background-color: #3498db;
+            color: white;
+            border-color: #2980b9;
+        }
+        
+        .option.correct {
+            background-color: #27ae60;
+            color: white;
+        }
+        
+        .option.incorrect {
+            background-color: #e74c3c;
+            color: white;
+        }
+        
+        .explanation {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fef9e7;
+            border-radius: 8px;
+            display: none;
+            font-size: 0.95rem;
+        }
+        
+        .explanation.show {
+            display: block;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        
+        button:hover {
+            background-color: #3498db;
+        }
+        
+        button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+        
+        .score-section {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: #ecf0f1;
+            border-radius: 10px;
+        }
+        
+        .score-display {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: #3498db;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        
+        .legal-citation {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📚 Philippine Criminal Law Review</h1>
+        <p class="subtitle">Test your knowledge on Libel, Cyber Libel, Murder, Homicide, and related offenses</p>
+    </header>
+    
+    <div class="container">
+        <div class="sidebar">
+            <h2>Review Topics</h2>
+            <ul class="topic-list">
+                <li class="active" data-topic="libel">I. Libel (RPC Art. 353-355)</li>
+                <li data-topic="cyber-libel">II. Cyber Libel (RA 10175)</li>
+                <li data-topic="intrigue">III. Intriguing Against Honor (RPC Art. 364)</li>
+                <li data-topic="murder">IV. Murder (RPC Art. 248)</li>
+                <li data-topic="homicide">V. Homicide (RPC Art. 249)</li>
+            </ul>
+            
+            <div class="score-section">
+                <h3>Your Score</h3>
+                <div class="score-display">0 / 0</div>
+                <div class="progress-bar">
+                    <div class="progress"></div>
+                </div>
+                <p>Select a topic to begin your review</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <!-- Libel Section -->
+            <div class="quiz-section active" id="libel-section">
+                <h2>Libel (Revised Penal Code)</h2>
+                
+                <div class="question">
+                    <div class="question-text">1. Which of the following is NOT an element of libel under Article 353 of the RPC?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. Imputation of a crime, vice, defect, or any act tending to cause dishonor</div>
+                        <div class="option" data-correct="false">B. Publication of the imputation to a third person</div>
+                        <div class="option" data-correct="true">C. Actual damage suffered by the offended party</div>
+                        <div class="option" data-correct="false">D. Malice in fact or in law</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: C</strong><br>
+                        Actual damage is not an element of libel. Libel is a crime against honor, and the gravamen is the injury to reputation, not actual pecuniary loss. The elements are: (1) defamatory imputation, (2) malice, (3) publication, (4) identifiability of the victim. <span class="legal-citation">Ramos vs. CA and People, G.R. No. 120715</span>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. In libel cases, when is malice presumed by law?</div>
+                    <div class="options">
+                        <div class="option" data-correct="true">A. When the defamatory imputation is shown to be false</div>
+                        <div class="option" data-correct="false">B. Only when the offended party is a public figure</div>
+                        <div class="option" data-correct="false">C. When the statement is made in a newspaper editorial</div>
+                        <div class="option" data-correct="false">D. Malice is never presumed and must always be proven</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: A</strong><br>
+                        Malice in law is presumed from the defamatory character of the imputation. This means that once a statement is proven to be defamatory, the law presumes it was made with malice. The accused can rebut this presumption by proving good intention and justifiable motive. <span class="legal-citation">RPC Art. 354; Ramos vs. CA and People</span>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">3. Which of the following persons may be held liable for libel under Article 360 of the RPC?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. Only the author of the libelous material</div>
+                        <div class="option" data-correct="false">B. Only the publisher and editor</div>
+                        <div class="option" data-correct="false">C. Only the author and publisher</div>
+                        <div class="option" data-correct="true">D. The author, editor, and proprietor of the newspaper</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: D</strong><br>
+                        Article 360 provides that every reporter, editor, or proprietor of any newspaper is liable for the defamations contained therein. This vicarious liability extends to those responsible for the publication, not just the original author. <span class="legal-citation">RPC Art. 360</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cyber Libel Section -->
+            <div class="quiz-section" id="cyber-libel-section">
+                <h2>Cyber Libel (RA 10175)</h2>
+                
+                <div class="question">
+                    <div class="question-text">1. How does cyber libel under RA 10175 differ from traditional libel under the RPC?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. It has completely different elements</div>
+                        <div class="option" data-correct="false">B. It requires proof of actual monetary damage</div>
+                        <div class="option" data-correct="true">C. It carries a penalty one degree higher than traditional libel</div>
+                        <div class="option" data-correct="false">D. It only applies when the offended party is a public official</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: C</strong><br>
+                        Cyber libel under RA 10175 applies the provisions of the RPC on libel but imposes a penalty one degree higher. The elements remain the same, but the medium (computer system/internet) and enhanced penalty distinguish it. <span class="legal-citation">RA 10175, Sec. 4(c)(4)</span>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. According to recent jurisprudence, can sharing a libelous post on social media constitute cyber libel?</div>
+                    <div class="options">
+                        <div class="option" data-correct="true">A. Yes, sharing constitutes republication and can create liability</div>
+                        <div class="option" data-correct="false">B. No, only the original author can be liable</div>
+                        <div class="option" data-correct="false">C. Only if the sharer adds additional defamatory comments</div>
+                        <div class="option" data-correct="false">D. Only if the post is shared more than 100 times</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: A</strong><br>
+                        Recent jurisprudence holds that sharing a libelous post on platforms like Facebook constitutes republication, making the person who shared it potentially liable for cyber libel, provided malice is present. This treats sharing as an adoption and re-publication of the defamatory content. <span class="legal-citation">Causing vs. People, G.R. 258524</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Intriguing Against Honor Section -->
+            <div class="quiz-section" id="intrigue-section">
+                <h2>Intriguing Against Honor (RPC Art. 364)</h2>
+                
+                <div class="question">
+                    <div class="question-text">1. What is the key distinction between intriguing against honor (Art. 364) and libel (Art. 353)?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. Intriguing against honor requires publication, while libel does not</div>
+                        <div class="option" data-correct="false">B. Intriguing against honor carries a heavier penalty than libel</div>
+                        <div class="option" data-correct="true">C. Intriguing against honor covers acts that do not constitute other crimes like libel</div>
+                        <div class="option" data-correct="false">D. Only public figures can be victims of intriguing against honor</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: C</strong><br>
+                        Article 364 is a catch-all provision that punishes any act not constituting another crime (like libel or slander) which is performed with the intent to cast dishonor, discredit, or contempt upon another person. It covers acts injurious to reputation that fall outside specific defamation crimes. <span class="legal-citation">RPC Art. 364; Urmaza vs. Hon. Regional Prosecutor</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Murder Section -->
+            <div class="quiz-section" id="murder-section">
+                <h2>Murder (RPC Art. 248)</h2>
+                
+                <div class="question">
+                    <div class="question-text">1. Which of the following is a qualifying circumstance that elevates homicide to murder?</div>
+                    <div class="options">
+                        <div class="option" data-correct="true">A. Treachery (alevosia)</div>
+                        <div class="option" data-correct="false">B. Voluntary surrender</div>
+                        <div class="option" data-correct="false">C. Passion and obfuscation</div>
+                        <div class="option" data-correct="false">D. Lack of intent to kill</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: A</strong><br>
+                        Treachery is one of the qualifying circumstances under Article 248 that elevates a killing to murder. It exists when the offender employs means, methods, or forms in the execution of the crime that tend directly and specially to ensure its execution without risk to himself from the defense the victim might make. <span class="legal-citation">RPC Art. 248; People vs. Grabador, Jr.</span>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. For evident premeditation to qualify a killing to murder, what must be proven?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. The offender planned the crime alone</div>
+                        <div class="option" data-correct="false">B. The crime was committed at night</div>
+                        <div class="option" data-correct="true">C. The offender determined to commit the crime, persisted in that determination, and sufficient time lapsed for reflection</div>
+                        <div class="option" data-correct="false">D. The offender used a deadly weapon</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: C</strong><br>
+                        For evident premeditation, the prosecution must prove: (1) the time when the offender determined to commit the crime; (2) an act manifestly indicating that the offender clung to his determination; and (3) a sufficient lapse of time between the determination and execution to allow the offender to reflect upon the consequences of his act. <span class="legal-citation">People vs. Laciste, G.R. 246466</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Homicide Section -->
+            <div class="quiz-section" id="homicide-section">
+                <h2>Homicide (RPC Art. 249)</h2>
+                
+                <div class="question">
+                    <div class="question-text">1. What is the principal distinction between murder and homicide under the RPC?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. The weapon used in the commission of the crime</div>
+                        <div class="option" data-correct="false">B. The relationship between the offender and the victim</div>
+                        <div class="option" data-correct="false">C. The time of day when the crime was committed</div>
+                        <div class="option" data-correct="true">D. The presence or absence of qualifying circumstances</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: D</strong><br>
+                        Murder is homicide attended by any of the qualifying circumstances enumerated in Article 248 (like treachery, evident premeditation, cruelty, etc.). Homicide is the killing of a person without any of these qualifying circumstances. <span class="legal-citation">RPC Arts. 248 & 249; People vs. Bitol</span>
+                    </div>
+                </div>
+                
+                <div class="question">
+                    <div class="question-text">2. If the prosecution fails to prove treachery in a killing case, what crime is typically committed?</div>
+                    <div class="options">
+                        <div class="option" data-correct="false">A. Murder still, due to the intent to kill</div>
+                        <div class="option" data-correct="true">B. Homicide, assuming no other qualifying circumstances are proven</div>
+                        <div class="option" data-correct="false">C. Parricide, if the victim is a relative</div>
+                        <div class="option" data-correct="false">D. Frustrated homicide, if the victim survived</div>
+                    </div>
+                    <div class="explanation">
+                        <strong>Correct Answer: B</strong><br>
+                        When the prosecution fails to prove any qualifying circumstance alleged in the information, the crime committed is homicide, not murder. The burden of proving these qualifiers beyond reasonable doubt rests with the prosecution. <span class="legal-citation">People vs. Ukay, et al.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="controls">
+                <button id="prev-btn" disabled>Previous Question</button>
+                <button id="next-btn">Next Question</button>
+                <button id="check-btn">Check Answer</button>
+                <button id="reset-btn">Reset Quiz</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Quiz state management
+        const quizState = {
+            currentTopic: 'libel',
+            currentQuestionIndex: 0,
+            score: 0,
+            totalAnswered: 0,
+            userAnswers: {}
+        };
+        
+        // DOM Elements
+        const topicListItems = document.querySelectorAll('.topic-list li');
+        const quizSections = document.querySelectorAll('.quiz-section');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const checkBtn = document.getElementById('check-btn');
+        const resetBtn = document.getElementById('reset-btn');
+        const scoreDisplay = document.querySelector('.score-display');
+        const progressBar = document.querySelector('.progress');
+        
+        // Topic switching
+        topicListItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const topic = item.getAttribute('data-topic');
+                
+                // Update active topic in UI
+                topicListItems.forEach(li => li.classList.remove('active'));
+                item.classList.add('active');
+                
+                // Show corresponding quiz section
+                quizSections.forEach(section => section.classList.remove('active'));
+                document.getElementById(`${topic}-section`).classList.add('active');
+                
+                // Update state and reset question index for new topic
+                quizState.currentTopic = topic;
+                quizState.currentQuestionIndex = 0;
+                updateQuestionDisplay();
+                updateControls();
+            });
+        });
+        
+        // Question navigation
+        function updateQuestionDisplay() {
+            const currentSection = document.getElementById(`${quizState.currentTopic}-section`);
+            const questions = currentSection.querySelectorAll('.question');
+            
+            // Hide all questions
+            questions.forEach((question, index) => {
+                question.style.display = 'none';
+            });
+            
+            // Show current question
+            if (questions.length > 0 && quizState.currentQuestionIndex < questions.length) {
+                questions[quizState.currentQuestionIndex].style.display = 'block';
+            }
+            
+            // Update control buttons
+            updateControls();
+        }
+        
+        function updateControls() {
+            const currentSection = document.getElementById(`${quizState.currentTopic}-section`);
+            const questions = currentSection.querySelectorAll('.question');
+            
+            // Previous button
+            prevBtn.disabled = quizState.currentQuestionIndex === 0;
+            
+            // Next button
+            nextBtn.disabled = quizState.currentQuestionIndex >= questions.length - 1;
+            
+            // Check button - only enable if an option is selected
+            const currentQuestion = questions[quizState.currentQuestionIndex];
+            const hasSelected = currentQuestion ? currentQuestion.querySelector('.option.selected') : false;
+            checkBtn.disabled = !hasSelected;
+            
+            // Update progress
+            updateScoreDisplay();
+        }
+        
+        // Option selection
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('option')) {
+                const question = e.target.closest('.question');
+                
+                // Remove selection from all options in this question
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected');
+                });
+                
+                // Select clicked option
+                e.target.classList.add('selected');
+                
+                // Enable check button
+                checkBtn.disabled = false;
+                
+                // Store user's answer
+                const questionIndex = Array.from(question.parentNode.children).indexOf(question);
+                const topic = quizState.currentTopic;
+                const answerKey = `${topic}-${questionIndex}`;
+                quizState.userAnswers[answerKey] = e.target.textContent.trim();
+            }
+        });
+        
+        // Check answer
+        checkBtn.addEventListener('click', () => {
+            const currentSection = document.getElementById(`${quizState.currentTopic}-section`);
+            const questions = currentSection.querySelectorAll('.question');
+            const currentQuestion = questions[quizState.currentQuestionIndex];
+            const selectedOption = currentQuestion.querySelector('.option.selected');
+            const explanation = currentQuestion.querySelector('.explanation');
+            
+            // Check if answer is correct
+            const isCorrect = selectedOption.getAttribute('data-correct') === 'true';
+            
+            // Visual feedback
+            currentQuestion.querySelectorAll('.option').forEach(opt => {
+                if (opt.getAttribute('data-correct') === 'true') {
+                    opt.classList.add('correct');
+                } else if (opt === selectedOption && !isCorrect) {
+                    opt.classList.add('incorrect');
+                }
+                opt.style.pointerEvents = 'none'; // Disable further selection
+            });
+            
+            // Show explanation
+            explanation.classList.add('show');
+            
+            // Update score
+            if (isCorrect && !currentQuestion.classList.contains('answered')) {
+                quizState.score++;
+            }
+            
+            quizState.totalAnswered++;
+            currentQuestion.classList.add('answered');
+            
+            // Disable check button
+            checkBtn.disabled = true;
+            
+            // Update score display
+            updateScoreDisplay();
+        });
+        
+        // Navigation buttons
+        prevBtn.addEventListener('click', () => {
+            if (quizState.currentQuestionIndex > 0) {
+                quizState.currentQuestionIndex--;
+                updateQuestionDisplay();
+            }
+        });
+        
+        nextBtn.addEventListener('click', () => {
+            const currentSection = document.getElementById(`${quizState.currentTopic}-section`);
+            const questions = currentSection.querySelectorAll('.question');
+            
+            if (quizState.currentQuestionIndex < questions.length - 1) {
+                quizState.currentQuestionIndex++;
+                updateQuestionDisplay();
+            }
+        });
+        
+        // Reset quiz
+        resetBtn.addEventListener('click', () => {
+            // Reset all questions in current section
+            const currentSection = document.getElementById(`${quizState.currentTopic}-section`);
+            const questions = currentSection.querySelectorAll('.question');
+            
+            questions.forEach(question => {
+                question.classList.remove('answered');
+                question.querySelectorAll('.option').forEach(opt => {
+                    opt.classList.remove('selected', 'correct', 'incorrect');
+                    opt.style.pointerEvents = 'auto';
+                });
+                question.querySelector('.explanation').classList.remove('show');
+            });
+            
+            // Reset state for current topic
+            quizState.currentQuestionIndex = 0;
+            quizState.score = 0;
+            quizState.totalAnswered = 0;
+            
+            // Remove user answers for this topic
+            Object.keys(quizState.userAnswers).forEach(key => {
+                if (key.startsWith(quizState.currentTopic)) {
+                    delete quizState.userAnswers[key];
+                }
+            });
+            
+            updateQuestionDisplay();
+            updateScoreDisplay();
+        });
+        
+        // Update score display
+        function updateScoreDisplay() {
+            const totalQuestions = document.querySelector(`#${quizState.currentTopic}-section`).querySelectorAll('.question').length;
+            const answeredQuestions = document.querySelector(`#${quizState.currentTopic}-section`).querySelectorAll('.question.answered').length;
+            
+            scoreDisplay.textContent = `${quizState.score} / ${answeredQuestions}`;
+            
+            // Update progress bar
+            const progressPercentage = totalQuestions > 0 ? (answeredQuestions / totalQuestions) * 100 : 0;
+            progressBar.style.width = `${progressPercentage}%`;
+        }
+        
+        // Initialize
+        updateQuestionDisplay();
+        updateScoreDisplay();
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            switch(e.key) {
+                case 'ArrowLeft':
+                    if (!prevBtn.disabled) {
+                        prevBtn.click();
+                    }
+                    break;
+                case 'ArrowRight':
+                    if (!nextBtn.disabled) {
+                        nextBtn.click();
+                    }
+                    break;
+                case 'Enter':
+                    if (!checkBtn.disabled) {
+                        checkBtn.click();
+                    }
+                    break;
+            }
+        });
+    </script>
+</body>
+</html>
